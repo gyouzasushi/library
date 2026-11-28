@@ -29,6 +29,14 @@ public:
         auto it = find(x);
         return it == ranges.end() ? x : it->second;
     }
+    // 左端が p 以上の最初の区間。無ければ end()
+    iterator lower_bound(T p) const {
+        return ranges.lower_bound(p);
+    }
+    // 左端が p より大きい最初の区間。無ければ end()
+    iterator upper_bound(T p) const {
+        return ranges.upper_bound(p);
+    }
     void insert(T l, T r) {
         insert(l, r, [](T, T) {}, [](T, T) {});
     }

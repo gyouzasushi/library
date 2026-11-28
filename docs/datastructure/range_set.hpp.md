@@ -11,6 +11,8 @@ documentation_of: datastructure/range_set.hpp
 - `contains(p)`: `p` を含むか。
 - `covers(l, r)`: `[l, r)` が 1 つの区間に含まれるか。
 - `mex(x)`: `x` 以上で含まれない最小の値。整数向け。
+- `lower_bound(p)`: 左端が `p` 以上の最初の区間のイテレータ。無ければ `end()`。
+- `upper_bound(p)`: 左端が `p` より大きい最初の区間のイテレータ。無ければ `end()`。
 - `insert(l, r)`: `[l, r)` を追加する。
 - `insert(l, r, f, g)`: 追加のとき、新しくできた区間ごとに `f(l, r)` を、消えた区間ごとに `g(l, r)` を呼ぶ。
 - `erase(l, r)`: `[l, r)` を削除する。
@@ -21,4 +23,4 @@ documentation_of: datastructure/range_set.hpp
 
 ### 計算量
 - `insert`, `erase`: 償却 $\mathcal{O}(\log N)$
-- `find`, `contains`, `covers`, `mex`: $\mathcal{O}(\log N)$
+- `find`, `contains`, `covers`, `mex`, `lower_bound`, `upper_bound`: $\mathcal{O}(\log N)$

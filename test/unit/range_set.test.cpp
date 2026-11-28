@@ -45,6 +45,19 @@ void stress(std::mt19937& rng) {
             for (int p = x; p < y; p++) assert(a[p]);
             prev_r = y;
         }
+        // lower_bound, upper_bound: 区間の左端は a[x] && (x == 0 || !a[x - 1])
+        for (int p = 0; p <= U; p++) {
+            auto is_left = [&](int x) { return a[x] && (x == 0 || !a[x - 1]); };
+            int lb = p, ub = p + 1;
+            while (lb < U && !is_left(lb)) lb++;
+            while (ub < U && !is_left(ub)) ub++;
+            auto il = st.lower_bound(p);
+            if (lb < U) assert(il != st.end() && il->first == lb);
+            else assert(il == st.end());
+            auto iu = st.upper_bound(p);
+            if (ub < U) assert(iu != st.end() && iu->first == ub);
+            else assert(iu == st.end());
+        }
         // covers, find
         int ql = rng() % U, qr = rng() % U;
         if (ql > qr) std::swap(ql, qr);
