@@ -16,21 +16,30 @@ public:
         g[from].emplace_back(to, w);
     }
     void solve(int s) {
-        assert(0 <= s && s < _n);
+        solve(std::vector<int>{s});
+    }
+    void solve(const std::vector<int>& ss) {
+        solve(ss, [](T d, int, T w) { return d + w; });
+    }
+    template <class F> void solve(const std::vector<int>& ss, F f) {
         _dist.assign(_n, inf);
         _prev.assign(_n, -1);
         std::priority_queue<std::pair<T, int>, std::vector<std::pair<T, int>>,
                             std::greater<std::pair<T, int>>>
             que;
-        _dist[s] = 0;
-        que.emplace(0, s);
+        for (int s : ss) {
+            assert(0 <= s && s < _n);
+            _dist[s] = 0;
+            que.emplace(0, s);
+        }
         while (!que.empty()) {
             auto [d, u] = que.top();
             que.pop();
             if (_dist[u] < d) continue;
             for (auto [v, w] : g[u]) {
-                if (_dist[u] + w < _dist[v]) {
-                    _dist[v] = _dist[u] + w;
+                T nd = f(d, v, w);
+                if (nd < _dist[v]) {
+                    _dist[v] = nd;
                     _prev[v] = u;
                     que.emplace(_dist[v], v);
                 }
