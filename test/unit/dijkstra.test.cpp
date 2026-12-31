@@ -10,10 +10,9 @@
 #include "graph/dijkstra.hpp"
 using ll = long long;
 constexpr ll INF = std::numeric_limits<ll>::max();
-template <class F>
 void check(const dijkstra<ll>& g, int n,
            const std::vector<std::tuple<int, int, ll>>& es,
-           const std::vector<int>& ss, F f) {
+           const std::vector<int>& ss) {
     // 更新がなくなるまで全辺を緩和する
     std::vector<ll> dist(n, INF);
     for (int s : ss) dist[s] = 0;
@@ -21,9 +20,8 @@ void check(const dijkstra<ll>& g, int n,
         updated = false;
         for (auto [u, v, w] : es) {
             if (dist[u] == INF) continue;
-            ll nd = f(dist[u], v, w);
-            if (nd < dist[v]) {
-                dist[v] = nd;
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
                 updated = true;
             }
         }
@@ -44,7 +42,7 @@ void check(const dijkstra<ll>& g, int n,
             bool ok = false;
             for (auto [a, b, w] : es) {
                 ok |= a == path[i] && b == path[i + 1] &&
-                      f(dist[a], b, w) == dist[b];
+                      dist[a] + w == dist[b];
             }
             assert(ok);
         }
@@ -61,19 +59,13 @@ void stress(std::mt19937& rng) {
         g.add_edge(u, v, w);
         es.emplace_back(u, v, w);
     }
-    std::vector<ll> c(n);
-    for (ll& x : c) x = rng() % 30;
-    std::vector<int> ss(rng() % 4);
-    for (int& s : ss) s = rng() % n;
-    auto add = [](ll d, int, ll w) { return d + w; };
-    auto chmax = [&](ll d, int v, ll w) { return std::max(c[v], d + w); };
     int s = rng() % n;
     g.solve(s);
-    check(g, n, es, {s}, add);
+    check(g, n, es, {s});
+    std::vector<int> ss(rng() % 4);
+    for (int& x : ss) x = rng() % n;
     g.solve(ss);
-    check(g, n, es, ss, add);
-    g.solve(ss, chmax);
-    check(g, n, es, ss, chmax);
+    check(g, n, es, ss);
 }
 int main() {
     std::mt19937 rng(0);

@@ -19,9 +19,6 @@ public:
         solve(std::vector<int>{s});
     }
     void solve(const std::vector<int>& ss) {
-        solve(ss, [](T d, int, T w) { return d + w; });
-    }
-    template <class F> void solve(const std::vector<int>& ss, F f) {
         _dist.assign(_n, inf);
         _prev.assign(_n, -1);
         std::priority_queue<std::pair<T, int>, std::vector<std::pair<T, int>>,
@@ -37,9 +34,8 @@ public:
             que.pop();
             if (_dist[u] < d) continue;
             for (auto [v, w] : g[u]) {
-                T nd = f(d, v, w);
-                if (nd < _dist[v]) {
-                    _dist[v] = nd;
+                if (_dist[u] + w < _dist[v]) {
+                    _dist[v] = _dist[u] + w;
                     _prev[v] = u;
                     que.emplace(_dist[v], v);
                 }
