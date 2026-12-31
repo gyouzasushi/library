@@ -115,8 +115,8 @@ data:
   timestamp: '2026-10-29 12:09:03+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library-checker/range_chmin_chmax_add_range_sum.test.cpp
   - test/unit/segtree_beats.test.cpp
+  - test/library-checker/range_chmin_chmax_add_range_sum.test.cpp
 documentation_of: algebra/range_chmin_chmax_add_range_sum.hpp
 layout: document
 title: 'Acted Monoid: Range Chmin Chmax Add Range Sum'

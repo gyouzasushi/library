@@ -100,8 +100,8 @@ data:
   timestamp: '2026-10-26 02:09:20+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library-checker/set_xor_min.test.cpp
   - test/unit/binary_trie.test.cpp
+  - test/library-checker/set_xor_min.test.cpp
 documentation_of: datastructure/binary_trie.hpp
 layout: document
 title: Binary Trie

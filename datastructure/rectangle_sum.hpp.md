@@ -170,8 +170,8 @@ data:
   timestamp: '2026-10-28 21:58:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library-checker/rectangle_sum.test.cpp
   - test/unit/rectangle_sum.test.cpp
+  - test/library-checker/rectangle_sum.test.cpp
 documentation_of: datastructure/rectangle_sum.hpp
 layout: document
 title: Rectangle Sum

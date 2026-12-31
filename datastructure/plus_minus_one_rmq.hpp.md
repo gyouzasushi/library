@@ -135,8 +135,8 @@ data:
   timestamp: '2026-10-29 12:09:03+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library-checker/lca.test.cpp
   - test/unit/sparse_table.test.cpp
+  - test/library-checker/lca.test.cpp
 documentation_of: datastructure/plus_minus_one_rmq.hpp
 layout: document
 title: Plus Minus One RMQ

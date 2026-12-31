@@ -23,22 +23,20 @@ data:
     \ from, int to, T w) {\n        assert(0 <= from && from < _n);\n        assert(0\
     \ <= to && to < _n);\n        g[from].emplace_back(to, w);\n    }\n    void solve(int\
     \ s) {\n        solve(std::vector<int>{s});\n    }\n    void solve(const std::vector<int>&\
-    \ ss) {\n        solve(ss, [](T d, int, T w) { return d + w; });\n    }\n    template\
-    \ <class F> void solve(const std::vector<int>& ss, F f) {\n        _dist.assign(_n,\
-    \ inf);\n        _prev.assign(_n, -1);\n        std::priority_queue<std::pair<T,\
-    \ int>, std::vector<std::pair<T, int>>,\n                            std::greater<std::pair<T,\
-    \ int>>>\n            que;\n        for (int s : ss) {\n            assert(0 <=\
-    \ s && s < _n);\n            _dist[s] = 0;\n            que.emplace(0, s);\n \
-    \       }\n        while (!que.empty()) {\n            auto [d, u] = que.top();\n\
-    \            que.pop();\n            if (_dist[u] < d) continue;\n           \
-    \ for (auto [v, w] : g[u]) {\n                T nd = f(d, v, w);\n           \
-    \     if (nd < _dist[v]) {\n                    _dist[v] = nd;\n             \
-    \       _prev[v] = u;\n                    que.emplace(_dist[v], v);\n       \
-    \         }\n            }\n        }\n    }\n    T dist(int v) const {\n    \
-    \    assert(0 <= v && v < _n);\n        return _dist[v];\n    }\n    int prev(int\
-    \ v) const {\n        assert(0 <= v && v < _n);\n        return _prev[v];\n  \
-    \  }\n    bool reachable(int v) const {\n        assert(0 <= v && v < _n);\n \
-    \       return _dist[v] != inf;\n    }\n    std::vector<int> path(int t) const\
+    \ ss) {\n        _dist.assign(_n, inf);\n        _prev.assign(_n, -1);\n     \
+    \   std::priority_queue<std::pair<T, int>, std::vector<std::pair<T, int>>,\n \
+    \                           std::greater<std::pair<T, int>>>\n            que;\n\
+    \        for (int s : ss) {\n            assert(0 <= s && s < _n);\n         \
+    \   _dist[s] = 0;\n            que.emplace(0, s);\n        }\n        while (!que.empty())\
+    \ {\n            auto [d, u] = que.top();\n            que.pop();\n          \
+    \  if (_dist[u] < d) continue;\n            for (auto [v, w] : g[u]) {\n     \
+    \           if (_dist[u] + w < _dist[v]) {\n                    _dist[v] = _dist[u]\
+    \ + w;\n                    _prev[v] = u;\n                    que.emplace(_dist[v],\
+    \ v);\n                }\n            }\n        }\n    }\n    T dist(int v) const\
+    \ {\n        assert(0 <= v && v < _n);\n        return _dist[v];\n    }\n    int\
+    \ prev(int v) const {\n        assert(0 <= v && v < _n);\n        return _prev[v];\n\
+    \    }\n    bool reachable(int v) const {\n        assert(0 <= v && v < _n);\n\
+    \        return _dist[v] != inf;\n    }\n    std::vector<int> path(int t) const\
     \ {\n        assert(0 <= t && t < _n);\n        if (_dist[t] == inf) return {};\n\
     \        std::vector<int> res;\n        for (int v = t; v != -1; v = _prev[v])\
     \ res.push_back(v);\n        std::ranges::reverse(res);\n        return res;\n\
@@ -68,7 +66,7 @@ data:
   isVerificationFile: true
   path: test/library-checker/shortest_path.test.cpp
   requiredBy: []
-  timestamp: '2026-12-31 14:46:22+09:00'
+  timestamp: '2026-12-31 15:10:47+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/library-checker/shortest_path.test.cpp

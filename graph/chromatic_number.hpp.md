@@ -256,8 +256,8 @@ data:
   timestamp: '2026-10-26 22:21:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library-checker/chromatic_number.test.cpp
   - test/unit/chromatic_number.test.cpp
+  - test/library-checker/chromatic_number.test.cpp
 documentation_of: graph/chromatic_number.hpp
 layout: document
 title: Chromatic Number

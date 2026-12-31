@@ -49,8 +49,8 @@ data:
   timestamp: '2026-10-28 21:58:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library-checker/rooted_tree_isomorphism_classification.test.cpp
   - test/unit/subtree_classify.test.cpp
+  - test/library-checker/rooted_tree_isomorphism_classification.test.cpp
 documentation_of: graph/subtree_classify.hpp
 layout: document
 title: "\u6839\u4ED8\u304D\u6728\u306E\u540C\u578B\u6027\u306B\u3088\u308B\u90E8\u5206\

@@ -427,9 +427,9 @@ data:
   timestamp: '2026-10-25 13:51:16+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/library-checker/kth_term_of_linearly_recurrent_sequence.test.cpp
-  - test/library-checker/find_linear_recurrence.test.cpp
   - test/unit/linear_recurrence.test.cpp
+  - test/library-checker/find_linear_recurrence.test.cpp
+  - test/library-checker/kth_term_of_linearly_recurrent_sequence.test.cpp
 documentation_of: math/bostan_mori.hpp
 layout: document
 title: Bostan-Mori
