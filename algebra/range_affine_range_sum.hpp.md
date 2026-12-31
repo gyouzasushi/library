@@ -48,8 +48,8 @@ data:
   timestamp: '2026-11-07 14:02:45+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/monoid.test.cpp
   - test/library-checker/range_affine_range_sum.test.cpp
+  - test/unit/monoid.test.cpp
 documentation_of: algebra/range_affine_range_sum.hpp
 layout: document
 title: 'Acted Monoid: Range Affine Range Sum'

@@ -29,11 +29,16 @@ data:
     \    // x \u4EE5\u4E0A\u3067\u542B\u307E\u308C\u306A\u3044\u6700\u5C0F\u306E\u5024\
     \uFF08\u6574\u6570\u5411\u3051\uFF09\n    T mex(T x) const {\n        auto it\
     \ = find(x);\n        return it == ranges.end() ? x : it->second;\n    }\n   \
-    \ void insert(T l, T r) {\n        insert(l, r, [](T, T) {}, [](T, T) {});\n \
-    \   }\n    // f: \u8FFD\u52A0\u3055\u308C\u305F\u533A\u9593\u3054\u3068\u306B\u547C\
-    \u3076, g: \u524A\u9664\u3055\u308C\u305F\u533A\u9593\u3054\u3068\u306B\u547C\u3076\
-    \n    template <class F, class G>\n    void insert(T l, T r, const F& f, const\
-    \ G& g) {\n        assert(l < r);\n        auto it = ranges.upper_bound(l);\n\
+    \ // \u5DE6\u7AEF\u304C p \u4EE5\u4E0A\u306E\u6700\u521D\u306E\u533A\u9593\u3002\
+    \u7121\u3051\u308C\u3070 end()\n    iterator lower_bound(T p) const {\n      \
+    \  return ranges.lower_bound(p);\n    }\n    // \u5DE6\u7AEF\u304C p \u3088\u308A\
+    \u5927\u304D\u3044\u6700\u521D\u306E\u533A\u9593\u3002\u7121\u3051\u308C\u3070\
+    \ end()\n    iterator upper_bound(T p) const {\n        return ranges.upper_bound(p);\n\
+    \    }\n    void insert(T l, T r) {\n        insert(l, r, [](T, T) {}, [](T, T)\
+    \ {});\n    }\n    // f: \u8FFD\u52A0\u3055\u308C\u305F\u533A\u9593\u3054\u3068\
+    \u306B\u547C\u3076, g: \u524A\u9664\u3055\u308C\u305F\u533A\u9593\u3054\u3068\u306B\
+    \u547C\u3076\n    template <class F, class G>\n    void insert(T l, T r, const\
+    \ F& f, const G& g) {\n        assert(l < r);\n        auto it = ranges.upper_bound(l);\n\
     \        if (it != ranges.begin() && l <= std::prev(it)->second) it--;\n     \
     \   while (it != ranges.end() && it->first <= r) {\n            l = std::min(l,\
     \ it->first);\n            r = std::max(r, it->second);\n            g(it->first,\
@@ -70,15 +75,24 @@ data:
     \u308C\u3066\u3044\u308B\u30FB\u4E2D\u8EAB\u304C\u4E00\u81F4\n        int prev_r\
     \ = -1;\n        for (auto [x, y] : st) {\n            assert(x < y);\n      \
     \      assert(prev_r < x);\n            for (int p = x; p < y; p++) assert(a[p]);\n\
-    \            prev_r = y;\n        }\n        // covers, find\n        int ql =\
-    \ rng() % U, qr = rng() % U;\n        if (ql > qr) std::swap(ql, qr);\n      \
-    \  qr++;\n        bool cov = true;\n        for (int p = ql; p < qr; p++) cov\
-    \ &= a[p];\n        assert(st.covers(ql, qr) == cov);\n        auto fi = st.find(ql);\n\
-    \        if (a[ql]) {\n            assert(fi != st.end() && fi->first <= ql &&\
-    \ ql < fi->second);\n        } else {\n            assert(fi == st.end());\n \
-    \       }\n    }\n}\nint main() {\n    std::mt19937 rng(7959);\n    for (int trial\
-    \ = 0; trial < 300; trial++) stress(rng);\n    std::cout << \"Hello World\" <<\
-    \ std::endl;\n    return 0;\n}\n"
+    \            prev_r = y;\n        }\n        // lower_bound, upper_bound: \u533A\
+    \u9593\u306E\u5DE6\u7AEF\u306F a[x] && (x == 0 || !a[x - 1])\n        for (int\
+    \ p = 0; p <= U; p++) {\n            auto is_left = [&](int x) { return a[x] &&\
+    \ (x == 0 || !a[x - 1]); };\n            int lb = p, ub = p + 1;\n           \
+    \ while (lb < U && !is_left(lb)) lb++;\n            while (ub < U && !is_left(ub))\
+    \ ub++;\n            auto il = st.lower_bound(p);\n            if (lb < U) assert(il\
+    \ != st.end() && il->first == lb);\n            else assert(il == st.end());\n\
+    \            auto iu = st.upper_bound(p);\n            if (ub < U) assert(iu !=\
+    \ st.end() && iu->first == ub);\n            else assert(iu == st.end());\n  \
+    \      }\n        // covers, find\n        int ql = rng() % U, qr = rng() % U;\n\
+    \        if (ql > qr) std::swap(ql, qr);\n        qr++;\n        bool cov = true;\n\
+    \        for (int p = ql; p < qr; p++) cov &= a[p];\n        assert(st.covers(ql,\
+    \ qr) == cov);\n        auto fi = st.find(ql);\n        if (a[ql]) {\n       \
+    \     assert(fi != st.end() && fi->first <= ql && ql < fi->second);\n        }\
+    \ else {\n            assert(fi == st.end());\n        }\n    }\n}\nint main()\
+    \ {\n    std::mt19937 rng(7959);\n    for (int trial = 0; trial < 300; trial++)\
+    \ stress(rng);\n    std::cout << \"Hello World\" << std::endl;\n    return 0;\n\
+    }\n"
   code: "#define PROBLEM \"http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ITP1_1_A\"\
     \n#include <cassert>\n#include <iostream>\n#include <random>\n#include <vector>\n\
     \n#include \"datastructure/range_set.hpp\"\nvoid stress(std::mt19937& rng) {\n\
@@ -101,21 +115,30 @@ data:
     \u308C\u3066\u3044\u308B\u30FB\u4E2D\u8EAB\u304C\u4E00\u81F4\n        int prev_r\
     \ = -1;\n        for (auto [x, y] : st) {\n            assert(x < y);\n      \
     \      assert(prev_r < x);\n            for (int p = x; p < y; p++) assert(a[p]);\n\
-    \            prev_r = y;\n        }\n        // covers, find\n        int ql =\
-    \ rng() % U, qr = rng() % U;\n        if (ql > qr) std::swap(ql, qr);\n      \
-    \  qr++;\n        bool cov = true;\n        for (int p = ql; p < qr; p++) cov\
-    \ &= a[p];\n        assert(st.covers(ql, qr) == cov);\n        auto fi = st.find(ql);\n\
-    \        if (a[ql]) {\n            assert(fi != st.end() && fi->first <= ql &&\
-    \ ql < fi->second);\n        } else {\n            assert(fi == st.end());\n \
-    \       }\n    }\n}\nint main() {\n    std::mt19937 rng(7959);\n    for (int trial\
-    \ = 0; trial < 300; trial++) stress(rng);\n    std::cout << \"Hello World\" <<\
-    \ std::endl;\n    return 0;\n}\n"
+    \            prev_r = y;\n        }\n        // lower_bound, upper_bound: \u533A\
+    \u9593\u306E\u5DE6\u7AEF\u306F a[x] && (x == 0 || !a[x - 1])\n        for (int\
+    \ p = 0; p <= U; p++) {\n            auto is_left = [&](int x) { return a[x] &&\
+    \ (x == 0 || !a[x - 1]); };\n            int lb = p, ub = p + 1;\n           \
+    \ while (lb < U && !is_left(lb)) lb++;\n            while (ub < U && !is_left(ub))\
+    \ ub++;\n            auto il = st.lower_bound(p);\n            if (lb < U) assert(il\
+    \ != st.end() && il->first == lb);\n            else assert(il == st.end());\n\
+    \            auto iu = st.upper_bound(p);\n            if (ub < U) assert(iu !=\
+    \ st.end() && iu->first == ub);\n            else assert(iu == st.end());\n  \
+    \      }\n        // covers, find\n        int ql = rng() % U, qr = rng() % U;\n\
+    \        if (ql > qr) std::swap(ql, qr);\n        qr++;\n        bool cov = true;\n\
+    \        for (int p = ql; p < qr; p++) cov &= a[p];\n        assert(st.covers(ql,\
+    \ qr) == cov);\n        auto fi = st.find(ql);\n        if (a[ql]) {\n       \
+    \     assert(fi != st.end() && fi->first <= ql && ql < fi->second);\n        }\
+    \ else {\n            assert(fi == st.end());\n        }\n    }\n}\nint main()\
+    \ {\n    std::mt19937 rng(7959);\n    for (int trial = 0; trial < 300; trial++)\
+    \ stress(rng);\n    std::cout << \"Hello World\" << std::endl;\n    return 0;\n\
+    }\n"
   dependsOn:
   - datastructure/range_set.hpp
   isVerificationFile: true
   path: test/unit/range_set.test.cpp
   requiredBy: []
-  timestamp: '2026-10-19 20:56:31+09:00'
+  timestamp: '2026-11-29 00:18:32+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/unit/range_set.test.cpp

@@ -94,9 +94,9 @@ data:
   timestamp: '2026-10-29 21:49:19+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/sieve.test.cpp
-  - test/library-checker/factorize.test.cpp
   - test/library-checker/binomial_coefficient.test.cpp
+  - test/library-checker/factorize.test.cpp
+  - test/unit/sieve.test.cpp
 documentation_of: math/factorize.hpp
 layout: document
 title: Factorize

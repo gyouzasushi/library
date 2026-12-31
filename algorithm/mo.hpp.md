@@ -78,8 +78,8 @@ data:
   timestamp: '2026-10-28 21:58:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/mo.test.cpp
   - test/library-checker/static_range_inversions_query.test.cpp
+  - test/unit/mo.test.cpp
 documentation_of: algorithm/mo.hpp
 layout: document
 title: Mo's Algorithm

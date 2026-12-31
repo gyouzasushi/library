@@ -33,8 +33,8 @@ data:
   timestamp: '2026-10-26 01:30:50+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/weighted_dsu.test.cpp
   - test/library-checker/unionfind_with_potential.test.cpp
+  - test/unit/weighted_dsu.test.cpp
 documentation_of: algebra/group_add.hpp
 layout: document
 title: 'Group: Add'

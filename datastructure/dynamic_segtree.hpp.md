@@ -165,8 +165,8 @@ data:
   timestamp: '2026-10-29 12:09:03+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/dynamic_segtree.test.cpp
   - test/library-checker/point_add_range_sum_dynamic_segtree.test.cpp
+  - test/unit/dynamic_segtree.test.cpp
 documentation_of: datastructure/dynamic_segtree.hpp
 layout: document
 title: Dynamic Segment Tree

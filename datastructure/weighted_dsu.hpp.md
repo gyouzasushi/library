@@ -107,9 +107,9 @@ data:
   timestamp: '2026-10-29 12:09:03+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/weighted_dsu.test.cpp
-  - test/library-checker/unionfind_with_potential_non_commutative_group.test.cpp
   - test/library-checker/unionfind_with_potential.test.cpp
+  - test/library-checker/unionfind_with_potential_non_commutative_group.test.cpp
+  - test/unit/weighted_dsu.test.cpp
 documentation_of: datastructure/weighted_dsu.hpp
 layout: document
 title: Weighted DSU

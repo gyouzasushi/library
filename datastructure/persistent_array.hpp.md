@@ -74,8 +74,8 @@ data:
   timestamp: '2026-10-27 20:36:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/persistent_array.test.cpp
   - test/library-checker/persistent_unionfind.test.cpp
+  - test/unit/persistent_array.test.cpp
 documentation_of: datastructure/persistent_array.hpp
 layout: document
 title: Persistent Array

@@ -89,8 +89,8 @@ data:
   timestamp: '2026-10-27 07:43:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/aho_corasick.test.cpp
   - test/yukicoder/430.test.cpp
+  - test/unit/aho_corasick.test.cpp
 documentation_of: string/aho_corasick.hpp
 layout: document
 title: Aho-Corasick

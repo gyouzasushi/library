@@ -75,8 +75,8 @@ data:
   timestamp: '2026-10-27 12:32:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/lagrange_interpolation.test.cpp
   - test/yukicoder/665.test.cpp
+  - test/unit/lagrange_interpolation.test.cpp
 documentation_of: math/lagrange_interpolation.hpp
 layout: document
 title: Lagrange Interpolation

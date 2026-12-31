@@ -592,6 +592,9 @@ data:
       path: test/unit/chromatic_number.test.cpp
       title: test/unit/chromatic_number.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/unit/dijkstra.test.cpp
+      title: test/unit/dijkstra.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/unit/dual_segtree.test.cpp
       title: test/unit/dual_segtree.test.cpp
     - icon: ':heavy_check_mark:'

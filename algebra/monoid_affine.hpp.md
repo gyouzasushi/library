@@ -41,10 +41,10 @@ data:
   timestamp: '2026-10-23 22:06:19+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/dynamic_segtree.test.cpp
-  - test/unit/monoid.test.cpp
   - test/library-checker/range_affine_range_sum.test.cpp
   - test/library-checker/point_set_range_composite.test.cpp
+  - test/unit/dynamic_segtree.test.cpp
+  - test/unit/monoid.test.cpp
 documentation_of: algebra/monoid_affine.hpp
 layout: document
 title: 'Monoid: Affine'

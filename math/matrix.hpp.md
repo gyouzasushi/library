@@ -219,14 +219,14 @@ data:
   timestamp: '2026-10-29 12:09:03+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/matrix.test.cpp
-  - test/unit/linear_algebra.test.cpp
-  - test/library-checker/matrix_det.test.cpp
+  - test/library-checker/matrix_rank.test.cpp
+  - test/library-checker/matrix_product.test.cpp
   - test/library-checker/system_of_linear_equations.test.cpp
   - test/library-checker/pow_of_matrix.test.cpp
-  - test/library-checker/matrix_product.test.cpp
+  - test/library-checker/matrix_det.test.cpp
   - test/library-checker/inverse_matrix.test.cpp
-  - test/library-checker/matrix_rank.test.cpp
+  - test/unit/linear_algebra.test.cpp
+  - test/unit/matrix.test.cpp
 documentation_of: math/matrix.hpp
 layout: document
 title: Matrix

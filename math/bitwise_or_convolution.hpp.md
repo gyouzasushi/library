@@ -52,8 +52,8 @@ data:
   timestamp: '2026-10-27 06:53:58+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/unit/zeta_mobius_transform.test.cpp
   - test/library-checker/bitwise_or_convolution.test.cpp
+  - test/unit/zeta_mobius_transform.test.cpp
 documentation_of: math/bitwise_or_convolution.hpp
 layout: document
 title: Bitwise Or Convolution
